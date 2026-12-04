@@ -4,11 +4,11 @@
 
 ## Акции NYSE Pillar
 
-Для уменьшения `OrderQty` у открытой заявки шлюз Pillar Binary использует `Modify Request`, а Pillar FIX — `Cancel/Replace Request`. В описанном сценарии сохраняются порядковая отметка заявки и `OrderID`. Другие изменения могут создать новый идентификатор и порядковую отметку. Название сообщения само по себе не определяет приоритет. Если к моменту обработки уменьшения исполнено больше, чем указанный новый общий объём, ответ `Replaced` содержит `LeavesQty = 0`. Если ожидающая заявка полностью исполнилась или была снята до изменения, возможен отказ после предварительного подтверждения ожидания. [NYSE, Functional Difference Document, § 36](https://www.nyse.com/publicdocs/nyse/markets/nyse/Functional_Differences_NYSE_Pillar.pdf#page=18).
+Для уменьшения `OrderQty` у открытой заявки шлюз Pillar Binary использует `Modify Request`, а Pillar FIX — `Cancel/Replace Request`. В описанном сценарии сохраняются порядковая отметка заявки и `OrderID`. Другие изменения могут создать новый идентификатор и порядковую отметку. Название сообщения само по себе не определяет приоритет. Если к моменту обработки уменьшения исполнено больше, чем указанный новый общий объём, ответ `Replaced` содержит `LeavesQty = 0`. Если ожидающая заявка полностью исполнилась или была снята до изменения, возможен отказ после предварительного подтверждения ожидания. [NYSE, Functional Difference Document, пункт 36](https://www.nyse.com/publicdocs/nyse/markets/nyse/Functional_Differences_NYSE_Pillar.pdf#page=18).
 
 ## Спот Binance
 
-`Order Amend Keep Priority` уменьшает размер заявки и сохраняет её `orderId` и временной приоритет. Обычная операция `cancel-replace` отменяет исходную заявку и размещает новую. Она становится после ранее стоявших заявок на этой цене. После успешного изменения по отчёту `executionReport` приходит событие с типом `REPLACED`. На это событие сверять факт изменения и новый объём. [Binance Spot API, Order Amend Keep Priority](https://developers.binance.com/en/docs/products/spot/faqs/order_amend_keep_priority).
+`Order Amend Keep Priority` уменьшает размер заявки и сохраняет её `orderId` и временной приоритет. Обычная операция `cancel-replace` отменяет исходную заявку и размещает новую. Она становится после ранее стоявших заявок на этой цене. После успешного изменения по отчёту `executionReport` приходит событие с типом `REPLACED`. По этому событию сверять факт изменения и новый объём. [Binance Spot API, Order Amend Keep Priority](https://developers.binance.com/en/docs/products/spot/faqs/order_amend_keep_priority).
 
 ## Правило проверки
 
